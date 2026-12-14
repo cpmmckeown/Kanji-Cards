@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kanji Cards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" data-go="home">漢字 <span>Kanji Cards</span></button>
+    <nav>
+      <button data-go="home">Play</button>
+      <button data-go="progress">Progress</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="view-home" class="view">
+      <h1>Choose a pack</h1>
+      <div id="pack-list" class="pack-list"></div>
+      <div class="row">
+        <label class="btn ghost">
+          Import pack (.json)
+          <input id="import-input" type="file" accept=".json,application/json" hidden>
+        </label>
+        <span id="import-msg" class="muted"></span>
+      </div>
+    </section>
+
+    <!-- PRACTICE SETUP -->
+    <section id="view-setup" class="view" hidden>
+      <h1 id="setup-title">Practice</h1>
+      <p class="muted">Untimed. Every card in the set comes up once, in random order.</p>
+      <div class="setup">
+        <label class="radio"><input type="radio" name="scope" value="range"> A set of cards</label>
+        <div class="range-fields" id="range-fields">
+          <label>Start from #<input id="range-start" type="number" min="1" inputmode="numeric"></label>
+          <label>How many<input id="range-count" type="number" min="1" inputmode="numeric"></label>
+          <div class="range-nav">
+            <button class="btn ghost small" id="range-prev" type="button">← Previous set</button>
+            <button class="btn ghost small" id="range-next" type="button">Next set →</button>
+          </div>
+        </div>
+        <label class="radio"><input type="radio" name="scope" value="all"> Whole pack (<span id="setup-total"></span> cards)</label>
+      </div>
+      <p class="muted small-print" id="range-summary"></p>
+      <div id="range-preview" class="kanji-grid"></div>
+      <div class="row">
+        <button class="btn" id="setup-start">Start practice</button>
+        <button class="btn ghost" data-go="home">Back</button>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="view-quiz" class="view" hidden>
+      <div class="quiz-bar">
+        <div class="timer" id="timer">5:00</div>
+        <div class="score">Score <b id="score">0</b> / <span id="answered">0</span></div>
+        <div class="bar-actions">
+          <div class="seg" role="group" aria-label="After a card flips">
+            <button type="button" data-advance="auto" title="Move on automatically after 3 seconds">Auto</button>
+            <button type="button" data-advance="click" title="Wait until you click Next (or press Enter)">Click</button>
+          </div>
+          <button class="btn ghost small" id="quit-btn">End</button>
+        </div>
+      </div>
+      <div class="timer-track"><div id="timer-fill"></div></div>
+
+      <div class="card-wrap">
+        <div class="card" id="card">
+          <div class="face front"><div class="big-kanji" id="front-kanji"></div></div>
+          <div class="face back" id="back"></div>
+        </div>
+      </div>
+
+      <form id="answer-form" class="answer" autocomplete="off">
+        <input id="answer" type="text" lang="ja" placeholder="Type a reading — kana or romaji" autocapitalize="off" spellcheck="false">
+        <button class="btn" type="submit">Answer</button>
+      </form>
+      <div class="next-row" id="next-row" hidden>
+        <button class="btn" id="next-btn" type="button">Next card →</button>
+      </div>
+      <p class="muted center small-print" id="quiz-hint">Any on'yomi or kun'yomi counts. Press Enter with nothing typed to pass.</p>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="view-results" class="view" hidden>
+      <h1 id="results-title">Time's up</h1>
+      <div class="stat-row" id="results-stats"></div>
+      <div class="row">
+        <button class="btn" id="retry-btn" hidden>Retry missed</button>
+        <button class="btn" id="again-btn">Play again</button>
+        <button class="btn" id="nextset-btn" hidden>Next set →</button>
+        <button class="btn ghost" data-go="progress">See progress</button>
+      </div>
+      <h2 id="missed-heading">To review</h2>
+      <div id="missed" class="kanji-grid"></div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section id="view-progress" class="view" hidden>
+      <div class="row spread">
+        <h1>Progress</h1>
+        <select id="progress-pack"></select>
+      </div>
+      <div class="stat-row" id="progress-stats"></div>
+      <h2>Kanji</h2>
+      <div class="legend">
+        <span><i class="m-new"></i>Not seen</span>
+        <span><i class="m-weak"></i>Under 50%</span>
+        <span><i class="m-ok"></i>50–79%</span>
+        <span><i class="m-strong"></i>80%+ (3+ tries)</span>
+      </div>
+      <div id="progress-grid" class="kanji-grid"></div>
+      <h2>Sessions</h2>
+      <div class="table-wrap"><table id="session-table"></table></div>
+      <div class="row"><button class="btn danger small" id="reset-btn">Reset progress for this pack</button></div>
+    </section>
+  </main>
+
+  <dialog id="detail">
+    <div id="detail-body" class="back static"></div>
+    <form method="dialog"><button class="btn ghost small">Close</button></form>
+  </dialog>
+
+  <script src="packs/n5.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

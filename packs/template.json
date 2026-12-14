@@ -1,0 +1,27 @@
+{
+  "id": "my-pack",
+  "name": "My pack",
+  "description": "Rename the id and name, then add your own cards.",
+  "version": 1,
+  "cards": [
+    {
+      "kanji": "会",
+      "on": ["カイ", "エ"],
+      "kun": ["あ.う"],
+      "meanings": ["to meet", "meeting"],
+      "examples": [
+        { "jp": "駅で友だちに会います。", "reading": "えきでともだちにあいます。", "en": "I meet a friend at the station." },
+        { "jp": "会社は九時からです。", "reading": "かいしゃはくじからです。", "en": "Work starts at nine." }
+      ]
+    },
+    {
+      "kanji": "朝",
+      "on": ["チョウ"],
+      "kun": ["あさ"],
+      "meanings": ["morning"],
+      "examples": [
+        { "jp": "毎朝、走ります。", "reading": "まいあさ、はしります。", "en": "I run every morning." }
+      ]
+    }
+  ]
+}
