@@ -2,7 +2,7 @@
 
 A flashcard app for learning kanji, starting with JLPT N5 (103 kanji).
 
-**Play it:** https://cpmmckeown.github.io/kanji-cards/ — or download the folder and double-click `index.html`. No install needed.
+**Play it:** https://cpmmckeown.github.io/Kanji-Cards/ — or download the folder and double-click `index.html`. No install needed.
 
 - **5-minute run** — type a reading (kana or romaji) for as many random kanji as you can. The clock pauses while each card flips to show readings, meanings and example sentences.
 - **Practice** — untimed sets (e.g. cards 11–20), with *Next set* and *Retry missed*.
