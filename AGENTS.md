@@ -19,7 +19,7 @@ Read this first. It records decisions and plans that aren't obvious from the cod
 - **5-minute run** (`mode: "timed"`): random cards, reshuffles when the deck runs out. The clock pauses while the card is flipped.
 - **Practice** (`mode: "practice"`): untimed, each card in the chosen set once. Sets are "start from #" + "how many", or the whole pack. The last choice per pack is saved in `store.practice`. Results page has *Practise again*, *Next set →* and *Retry missed (n)*. Retry also works after a timed run and is saved with `label: "Retry missed"`.
 - **Auto / Click switch** (`store.settings.advance`): Auto moves on after 3s (`REVEAL_MS`). Click waits for the Next button or Enter, and the timed clock stays paused. Switching mid-reveal takes effect immediately (`scheduleAdvance`).
-- **Answer checking**: kana or romaji input (`romajiToHira`). Correct if it exactly matches any on'yomi, a kun'yomi (full form or the stem before the `.`), or a card's `accept` list (sound changes like びゃく for 百). Long vowels are strict on purpose: `kyu` ≠ キュウ.
+- **Answer checking**: kana or romaji input (`romajiToHira`). Correct if it exactly matches any on'yomi, a kun'yomi (full form or the stem before the `.`), or a card's `accept` list (sound changes like びゃく for 百). Long vowels are strict on purpose: `kyu` ≠ キュウ. A typed `ō` matches either おう or おお (`matchAnswer`).
 - **Best score** counts only timed runs (`timedSessions`), so short practice sets don't distort it.
 - Kanji tiles are coloured by accuracy: not seen / under 50% / 50–79% / 80%+ with 3 or more tries.
 

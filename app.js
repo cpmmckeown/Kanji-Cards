@@ -65,10 +65,11 @@
     "-":"ー"
   };
   const VOWELS = "aiueo";
+  const LONG_O = "\u0304"; // stands in for the second half of a typed ō, which may be う or お
 
   function romajiToHira(input) {
     const s = input.toLowerCase()
-      .replace(/ā/g, "aa").replace(/ī/g, "ii").replace(/ū/g, "uu").replace(/ē/g, "ee").replace(/[ōô]/g, "ou");
+      .replace(/ā/g, "aa").replace(/ī/g, "ii").replace(/ū/g, "uu").replace(/ē/g, "ee").replace(/[ōô]/g, "o" + LONG_O);
     let out = "", i = 0;
     while (i < s.length) {
       const c = s[i], next = s[i + 1];
@@ -93,7 +94,7 @@
 
   function normaliseAnswer(raw) {
     let s = raw.trim().replace(/[\s.・、。]/g, "");
-    if (/[a-zA-Zāīūēōô]/.test(s)) s = romajiToHira(s);
+    if (/[a-zāīūēōô]/i.test(s)) s = romajiToHira(s);
     return kataToHira(s);
   }
 
@@ -109,6 +110,14 @@
     }
     for (const r of card.accept || []) add(kataToHira(r), null);
     return map;
+  }
+
+  // The accepted form that a normalised answer matches, or undefined.
+  // A typed ō matches either spelling: jō = じょう, ōkii = おおきい.
+  function matchAnswer(accepted, answer) {
+    const same = (ch, want) => ch === want || (ch === LONG_O && (want === "う" || want === "お"));
+    return [...accepted.keys()].find(form =>
+      form.length === answer.length && [...answer].every((ch, i) => same(ch, form[i])));
   }
 
   // ---------- DOM helpers ----------
@@ -368,8 +377,9 @@
     const typed = $("#answer").value;
     const answer = normaliseAnswer(typed);
     const accepted = acceptedReadings(card);
-    const correct = answer !== "" && accepted.has(answer);
-    const hit = correct ? accepted.get(answer) : null;
+    const matched = matchAnswer(accepted, answer);
+    const correct = matched !== undefined;
+    const hit = correct ? accepted.get(matched) : null;
 
     if (correct) quiz.score++;
     quiz.results.push({ kanji: card.kanji, correct, typed: typed.trim() });

@@ -43,4 +43,5 @@ with the same `id` again, it replaces the old version and keeps your scores.
 ## Answer checking
 
 Typed answers can be hiragana, katakana or romaji (`taberu`, `juu`, `jū`, `onna`, `kin'you` all work).
+A typed `ō` matches either spelling, おう or おお, so `jō` and `ōkii` are both fine.
 An answer is correct if it matches **any** on, kun (full or stem) or `accept` entry exactly.
