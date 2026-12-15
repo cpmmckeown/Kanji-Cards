@@ -37,4 +37,5 @@ Browser automation tools generally can't drive file:// pages, so serve the folde
 3. Ideas suggested, not yet requested: a "weakest 10" practice set; spaced repetition (Anki/WaniKani-style scheduling).
 
 ## Content notes
+- `packs/class-1.js` ("Class set 1") is the owner's 18-kanji class sheet, in the sheet's order. It's a built-in pack so it's on every device. 名 and 雨 are in both packs, and progress is tracked separately per pack.
 The N5 readings, meanings and example sentences were written from model knowledge, not copied from a source. If the owner reports a mistake, fix it in `packs/n5.js`. There's been no official JLPT kanji list since 2010. This pack uses the common 103-kanji N5 list.
