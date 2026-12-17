@@ -12,6 +12,7 @@ Read this first. It records decisions and plans that aren't obvious from the cod
 - **Must work when `index.html` is double-clicked (file://)** as well as on Pages. That's why:
   - The built-in pack is `packs/n5.js` — JSON wrapped in `(window.KANJI_PACKS ||= []).push({...})`. Browsers block `fetch()` of local `.json` over file://, so don't convert it to `.json` + fetch.
   - User-added packs are `.json` files imported through the UI (file picker → stored in localStorage). Format documented in `PACKS.md`.
+- **Offline / home-screen app**: `sw.js` (service worker) + `manifest.json` + `icons/`. App files are network-first with a 3s timeout, then the saved copy; Google Fonts are saved on first use. It only registers over http(s), so file:// is unaffected. **When the app loads a new file (e.g. a new pack's `<script>`), add it to `APP_FILES` in `sw.js`.** Bump `CACHE` only to force old copies out. Icons were drawn from Hiragino Mincho 漢 on `--accent` red. On iPhone, the home-screen app has its own localStorage, separate from Safari's.
 - **Progress lives in localStorage** (key `kanjiCards.v1`) and is per-device. There's no backend.
 - **Pack order is deliberate.** N5 cards are grouped by theme (numbers, days/time, people, directions, adjectives, nature, places, body, verbs, misc). The owner likes this order, and practice sets ("cards 11–20") depend on it. Add new cards at the end of a pack, or in a new pack.
 
@@ -25,6 +26,7 @@ Read this first. It records decisions and plans that aren't obvious from the cod
 
 ## Testing
 Browser automation tools generally can't drive file:// pages, so serve the folder with `python -m http.server 8765` and open `http://localhost:8765/`. CSS transitions can freeze in a hidden or background preview pane. If the card flip looks stuck, check the `.flipped` class rather than the screenshot. Clear localStorage after testing.
+The built-in preview pane refuses service workers. To test offline, use headless Chrome with a throwaway `--user-data-dir`: load the page twice with `--virtual-time-budget=8000 --dump-dom`, stop the server, and load it again. The pack list should still render.
 
 ## Roadmap (agreed or proposed, not started)
 1. **Stroke-order animation**: the owner asked for this. Not started because downloading the data needs their OK.

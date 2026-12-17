@@ -9,4 +9,6 @@ A flashcard app for learning kanji, starting with JLPT N5 (103 kanji).
 - **Auto / Click** — move on after 3 seconds, or wait until you're done reading.
 - **Progress** — session history and a colour-coded grid of every kanji. Saved in your browser, so each device keeps its own.
 
+**On iPhone, offline:** open the link in Safari, tap **Share → Add to Home Screen**. It then opens like an app and works with no connection. Progress in the home-screen app is kept separately from Safari's.
+
 New kanji packs are JSON files you import from the home screen — see [PACKS.md](PACKS.md).

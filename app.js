@@ -620,4 +620,9 @@
   });
 
   showView("home");
+
+  // Offline support (see sw.js). Service workers only run over http(s), so file:// skips this.
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("sw.js").catch(e => console.warn("Offline support unavailable", e));
+  }
 })();
